@@ -1,0 +1,41 @@
+@startuml
+title PropDevelopment Context Diagram
+
+top to bottom direction
+
+!include <C4/C4_Context>
+
+Person(user, "User", "Собственник")
+System_Boundary(c1, "PropDevelopment") {
+    System_Boundary(c2, "Группа сервисов ЖКУ") {
+        System(clientApp, "Client App", "Витрина сервисов для собственников")
+        System(housingService, "Housing service", "Сервис предоставления услуг пользователям")
+        System(crmService, "CRM", "Система управления данными собственников")
+        System(smartHomeService, "Smart Home Service", "Система управления умным домом")
+    }
+
+    System(dataService, "Data service", "Хранилище данных")
+    System(authService, "Authorization service", "Сервис регистрации/аутентификации")
+}
+
+System_Ext(housingServiceProvider, "Поставщик услуг ЖКХ")
+System_Ext(paymentServiceProvider, "Платежная система", "Провайдер онлайн платежей")
+System_Ext(smartHomeServiceProvider, "Поставщик услуг умного дома")
+
+Rel(user, clientApp, "Использует")
+Rel(clientApp, authService, "Авторизация/Регистрация")
+Rel(clientApp, housingService, "Услуги дома")
+Rel(clientApp, smartHomeService, "Функции умного дома")
+Rel(clientApp, crmService, "Запись/Чтение клиентских данных")
+Rel(housingService, crmService, "Получение клиентских данных")
+Rel(housingService, housingServiceProvider, "Выполнение услуг по дому")
+Rel(housingService, paymentServiceProvider, "Проведение платежей")
+Rel(housingService, dataService, "Запись данных услуг")
+Rel(smartHomeService, crmService, "Получение клиентских данных")
+Rel(smartHomeService, smartHomeServiceProvider, "Выполение функций умного дома")
+Rel(smartHomeService, dataService, "Запись данных управления домом")
+Rel(crmService, dataService, "Запись данных клиентов")
+
+
+
+@enduml
